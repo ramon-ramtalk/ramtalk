@@ -1,0 +1,16 @@
+name: Publish Ramtalk release
+on:
+  push:
+    branches: [main]
+    paths: ['releases/*/release.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash publish.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
